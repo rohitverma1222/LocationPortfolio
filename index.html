@@ -1,0 +1,336 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="jp" data-phase="dawn">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Rohit Verma</title>
+  <meta name="description" content="Portfolio of Rohit Verma — Software Engineer building high-throughput backend systems, cloud-native microservices, and Gen-AI RAG workflows. Drawn as a location-adaptive scroll journey from dawn to night." />
+  <meta name="theme-color" content="#f3eadb" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='14' fill='%23c33a25'/%3E%3Ctext x='50' y='69' font-size='54' text-anchor='middle' fill='%23f3eadb' font-family='Georgia,serif' font-weight='700'%3ER%3C/text%3E%3C/svg%3E" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400..900;1,6..96,400..900&family=IBM+Plex+Mono:wght@400;500;600&family=Noto+Sans+Devanagari:wght@400;600;800&family=Noto+Serif+Thai:wght@400;600;800&family=Shippori+Mincho+B1:wght@400;600;800&family=Zen+Kaku+Gothic+New:wght@300;400;500;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <!-- Curtain Intro (Brush-drawn circle + Emblem Reveal) -->
+  <div id="intro-curtain" class="intro" role="dialog" aria-label="Welcome intro animation">
+    <svg class="enso" viewBox="0 0 220 220" aria-hidden="true">
+      <path d="M169 49 C142 22 92 20 59 48 C25 76 20 129 49 164 C78 199 132 203 166 173 C196 146 200 98 179 65" />
+    </svg>
+    <div id="intro-emblem" class="intro-emblem">富士</div>
+    <p id="intro-caption" class="intro-caption">Scroll from dawn to night</p>
+    <button id="intro-skip" class="intro-skip" type="button">SKIP</button>
+  </div>
+
+  <!-- Fixed Scroll-Linked 3D Real-Photo Scenic Backdrop -->
+  <div class="scene" aria-hidden="true">
+    <div id="stage-3d" class="stage-3d">
+      <div id="photo-plane" class="photo-plane">
+        <img id="scene-img-a" class="scene-photo is-active" src="assets/scenes/jp.jpg" data-src="assets/scenes/jp.jpg" alt="" decoding="async" />
+        <img id="scene-img-b" class="scene-photo" alt="" decoding="async" />
+      </div>
+    </div>
+
+    <!-- Time-of-Day Relighting Grades (blend smoothly with scroll) -->
+    <div class="grade grade-dawn"></div>
+    <div class="grade grade-day"></div>
+    <div class="grade grade-dusk"></div>
+    <div class="grade grade-night"></div>
+
+    <!-- Celestial Layer: Twinkling Stars, Arcing Sun Halo & Moon -->
+    <svg id="stars-layer" class="stars" viewBox="0 0 1440 700" preserveAspectRatio="xMidYMin slice"></svg>
+    <div class="sun-track">
+      <div class="sun-bloom"></div>
+      <div class="moon"></div>
+    </div>
+
+    <!-- Volumetric Drifting Mist Planes (3D depth separation) -->
+    <div class="mist mist-back"></div>
+    <div class="mist mist-front"></div>
+
+    <!-- 3D Depth-Projected Ambient Particle Canvas -->
+    <canvas id="scene-canvas" class="particle-canvas"></canvas>
+
+    <!-- Adaptive Readability Veil -->
+    <div class="readability-veil"></div>
+  </div>
+
+  <!-- Fixed Top Navigation Bar -->
+  <header class="topbar">
+    <a href="#top" class="brand">
+      <span id="brand-seal" class="brand-seal">RV</span>
+      <span class="brand-name">Rohit Verma</span>
+    </a>
+
+    <nav class="topnav" aria-label="Primary Navigation">
+      <a href="#journey"><span class="native" data-nav="journey">道</span> Journey</a>
+      <a href="#highlights"><span class="native" data-nav="highlights">印</span> Impact</a>
+      <a href="#craft"><span class="native" data-nav="craft">技</span> Craft</a>
+      <a href="#stamps"><span class="native" data-nav="stamps">学</span> Stamps</a>
+      <a href="#lanterns"><span class="native" data-nav="lanterns">灯</span> Connect</a>
+      <a href="resume.html" data-open-resume><span class="native" data-nav="resume">履</span> Resume</a>
+    </nav>
+
+    <div class="topbar-right">
+      <span id="region-clock" class="clock" title="Local time in the active theme region">
+        <span id="clock-city" class="native">TYO</span> <span id="clock-time">--:--</span>
+      </span>
+
+      <div class="loc-pill" aria-label="Detected visitor location">
+        <span class="loc-dot"></span>
+        <span id="loc-flag">🌏</span>
+        <span id="loc-label">Detecting…</span>
+      </div>
+    </div>
+  </header>
+
+  <!-- Right-Side Scroll Journey Rail -->
+  <aside class="rail" aria-label="Journey progress">
+    <a class="rail-stop is-active" href="#top" data-stop="top">
+      <span class="rail-dot"></span>
+      <span class="rail-line"></span>
+      <span class="rail-label"><span class="native" data-rail="top">暁</span><span class="en">Dawn</span></span>
+    </a>
+    <a class="rail-stop" href="#journey" data-stop="journey">
+      <span class="rail-dot"></span>
+      <span class="rail-line"></span>
+      <span class="rail-label"><span class="native" data-rail="journey">道</span><span class="en">Journey</span></span>
+    </a>
+    <a class="rail-stop" href="#highlights" data-stop="highlights">
+      <span class="rail-dot"></span>
+      <span class="rail-line"></span>
+      <span class="rail-label"><span class="native" data-rail="highlights">印</span><span class="en">Impact</span></span>
+    </a>
+    <a class="rail-stop" href="#craft" data-stop="craft">
+      <span class="rail-dot"></span>
+      <span class="rail-line"></span>
+      <span class="rail-label"><span class="native" data-rail="craft">技</span><span class="en">Craft</span></span>
+    </a>
+    <a class="rail-stop" href="#stamps" data-stop="stamps">
+      <span class="rail-dot"></span>
+      <span class="rail-line"></span>
+      <span class="rail-label"><span class="native" data-rail="stamps">学</span><span class="en">Stamps</span></span>
+    </a>
+    <a class="rail-stop" href="#lanterns" data-stop="lanterns">
+      <span class="rail-dot"></span>
+      <span class="rail-label"><span class="native" data-rail="lanterns">灯</span><span class="en">Night</span></span>
+    </a>
+  </aside>
+
+  <!-- Main Scroll Journey Content -->
+  <main id="top" class="page-main">
+    <!-- Station 01: Hero (Dawn) -->
+    <section class="hero station" data-station="top">
+      <div class="hero-inner">
+        <div class="hero-tate tate" aria-hidden="true">
+          <span id="tate-primary">富士の旅路</span>
+          <span id="tate-secondary" class="thin">光から夜へ</span>
+        </div>
+
+        <div class="hero-main">
+          <div class="eyebrow">
+            <span class="eyebrow-stop"></span>
+            <span id="hero-eyebrow">こんにちは · Japan Edition · Mount Fuji</span>
+          </div>
+
+          <h1 class="hero-name">
+            <span class="line">Rohit</span>
+            <span class="line">Verma</span>
+          </h1>
+
+          <p class="hero-lede">
+            Full-Stack Software Engineer building <strong>scalable systems</strong> across <strong>NBFC lending</strong>, <strong>high-volume billing &amp; transactions</strong>, and <strong>enterprise SaaS</strong> — from unifying 30+ financial integrations (<strong>₹12 Cr/yr</strong> saved) to powering <strong>10K+ req/min</strong> APIs, Gen-AI workflows, and zero-trust platforms for <strong>100K+ users</strong>.
+          </p>
+
+          <div class="hero-actions">
+            <a href="#journey" class="btn btn-ink">Begin the Journey <span class="native" id="cta-native">→</span></a>
+            <a href="resume.html" class="btn" data-open-resume>View Resume</a>
+            <a href="assets/Rohit_Verma_Resume.pdf" download="Rohit_Verma_Resume.pdf" class="btn">↓ PDF</a>
+          </div>
+        </div>
+
+        <div class="cartouche" aria-hidden="true">
+          <span id="hero-cartouche" class="tate">旅と技術</span>
+        </div>
+      </div>
+
+      <div class="hero-foot">
+        <span class="scroll-hint">Scroll from dawn to night · <span id="hero-landmark-note">Mount Fuji &amp; Sakura</span></span>
+        <span id="hero-coords">35.3606° N · 138.7274° E</span>
+      </div>
+    </section>
+
+    <!-- Station 02: Experience Journey Road (Day) -->
+    <section id="journey" class="sec station" data-station="journey">
+      <div class="sec-head reveal">
+        <div class="eyebrow"><span class="eyebrow-stop"></span> Station 01 · Career Road</div>
+        <h2 class="sec-title">
+          <span class="native-big" id="big-journey" aria-hidden="true">経歴</span>
+          Three Stops, One Trajectory
+        </h2>
+        <p class="sec-blurb">
+          Each stop along the road marks production platforms built at scale — from Gurgaon to Noida, across fintech, enterprise SaaS, and telecom.
+        </p>
+      </div>
+
+      <div class="road">
+        <div class="road-line" aria-hidden="true"></div>
+        <div id="experience-road" class="road-stops"></div>
+      </div>
+    </section>
+
+    <!-- Station 03: Impact Prints (Late Day → Dusk) -->
+    <section id="highlights" class="sec station" data-station="highlights">
+      <div class="sec-head reveal">
+        <div class="eyebrow"><span class="eyebrow-stop"></span> Station 02 · Woodblock Editions</div>
+        <h2 class="sec-title">
+          <span class="native-big" id="big-highlights" aria-hidden="true">実績</span>
+          Selected Systems &amp; Impact
+        </h2>
+        <p class="sec-blurb">
+          Key architectural milestones distilled from production engineering — stamped with measurable business and reliability outcomes.
+        </p>
+      </div>
+
+      <div id="prints-grid" class="prints"></div>
+    </section>
+
+    <!-- Station 04: Technical Skills Hanging Plaques (Dusk) -->
+    <section id="craft" class="sec station" data-station="craft">
+      <div class="sec-head reveal">
+        <div class="eyebrow"><span class="eyebrow-stop"></span> Station 03 · Artisan Rack</div>
+        <h2 class="sec-title">
+          <span class="native-big" id="big-craft" aria-hidden="true">技術</span>
+          Tools of the Craft
+        </h2>
+        <p class="sec-blurb">
+          Hover over a hanging plaque to swing it — languages, frameworks, cloud infrastructure, observability, and engineering practices.
+        </p>
+      </div>
+
+      <div class="ema-rack">
+        <div class="ema-beam" aria-hidden="true"></div>
+        <div id="skills-rack" class="ema-grid"></div>
+      </div>
+    </section>
+
+    <!-- Station 05: Achievements & Education Stamps (Dusk → Night) -->
+    <section id="stamps" class="sec station" data-station="stamps">
+      <div class="sec-head reveal">
+        <div class="eyebrow"><span class="eyebrow-stop"></span> Station 04 · Passport Stamps</div>
+        <h2 class="sec-title">
+          <span class="native-big" id="big-stamps" aria-hidden="true">記録</span>
+          Recognition &amp; Education
+        </h2>
+        <p class="sec-blurb">
+          Milestones collected along the way — hackathon wins, algorithmic rigor, and computer science foundations.
+        </p>
+      </div>
+
+      <div id="stamps-book" class="book"></div>
+    </section>
+
+    <!-- Station 06: Contact Lanterns & Footer (Night) -->
+    <section id="lanterns" class="sec sec-night station" data-station="lanterns">
+      <div class="sec-head reveal">
+        <div class="eyebrow"><span class="eyebrow-stop"></span> Final Station · Nightfall</div>
+        <h2 class="sec-title">
+          <span class="native-big" id="big-lanterns" aria-hidden="true">連絡</span>
+          Light a Lantern, Say Hello
+        </h2>
+        <p class="sec-blurb">
+          As dusk settles into night, the lanterns glow warmer. Open to backend, distributed systems, cloud, and Gen-AI engineering roles.
+        </p>
+      </div>
+
+      <div class="lanterns">
+        <div class="lantern-slot reveal">
+          <a href="mailto:rv432233@gmail.com" class="lantern">
+            <span class="lantern-cord"></span>
+            <span class="lantern-body"><span class="lantern-glyph" data-lantern="0">文</span></span>
+            <span class="lantern-tag">
+              <span class="lantern-label">Email</span>
+              <span class="lantern-value">rv432233@gmail.com</span>
+            </span>
+          </a>
+        </div>
+
+        <div class="lantern-slot reveal" style="--d: 0.08s">
+          <a href="tel:+918810455235" class="lantern">
+            <span class="lantern-cord"></span>
+            <span class="lantern-body"><span class="lantern-glyph" data-lantern="1">声</span></span>
+            <span class="lantern-tag">
+              <span class="lantern-label">Phone</span>
+              <span class="lantern-value">+91 8810455235</span>
+            </span>
+          </a>
+        </div>
+
+        <div class="lantern-slot reveal" style="--d: 0.16s">
+          <a href="https://github.com/rohitverma1222" target="_blank" rel="noopener noreferrer" class="lantern">
+            <span class="lantern-cord"></span>
+            <span class="lantern-body"><span class="lantern-glyph" data-lantern="2">碼</span></span>
+            <span class="lantern-tag">
+              <span class="lantern-label">GitHub</span>
+              <span class="lantern-value">github.com</span>
+            </span>
+          </a>
+        </div>
+
+        <div class="lantern-slot reveal" style="--d: 0.24s">
+          <a href="https://www.linkedin.com/in/rohit-verma-rv/" target="_blank" rel="noopener noreferrer" class="lantern">
+            <span class="lantern-cord"></span>
+            <span class="lantern-body"><span class="lantern-glyph" data-lantern="3">縁</span></span>
+            <span class="lantern-tag">
+              <span class="lantern-label">LinkedIn</span>
+              <span class="lantern-value">linkedin.com</span>
+            </span>
+          </a>
+        </div>
+      </div>
+
+      <div class="resume-cta reveal">
+        <a href="resume.html" class="btn btn-ink" data-open-resume>View Full Resume</a>
+        <a href="assets/Rohit_Verma_Resume.pdf" download="Rohit_Verma_Resume.pdf" class="btn">↓ Download Resume (PDF)</a>
+      </div>
+
+      <footer class="footer">
+        <span>© <span id="year"></span> Rohit Verma</span>
+        <span id="footer-motto" class="native">富士の麓より · dawn to night</span>
+        <span id="footer-region"></span>
+      </footer>
+    </section>
+  </main>
+
+  <!-- In-Page Resume Preview Modal -->
+  <div id="resume-modal" class="resume-modal" role="dialog" aria-modal="true" aria-labelledby="resume-modal-title" hidden>
+    <div class="resume-modal-backdrop" data-close-resume></div>
+    <div class="resume-modal-dialog paper">
+      <div class="resume-modal-bar">
+        <div class="resume-modal-heading">
+          <span class="brand-seal" id="modal-seal">RV</span>
+          <div>
+            <h2 id="resume-modal-title" class="resume-modal-title">Rohit Verma — Resume</h2>
+            <span class="resume-modal-sub">Single-page ATS-friendly PDF &amp; printable edition</span>
+          </div>
+        </div>
+        <div class="resume-modal-actions">
+          <a href="assets/Rohit_Verma_Resume.pdf" download="Rohit_Verma_Resume.pdf" class="btn btn-ink btn-sm">↓ Download PDF</a>
+          <a href="resume.html" target="_blank" rel="noopener noreferrer" class="btn btn-sm">Open Page ↗</a>
+          <button type="button" class="btn btn-sm" data-close-resume aria-label="Close resume preview">✕ Close</button>
+        </div>
+      </div>
+      <div class="resume-modal-body">
+        <iframe id="resume-frame" title="Rohit Verma Resume Preview" data-src="resume.html"></iframe>
+      </div>
+    </div>
+  </div>
+
+  <script src="js/themes.js"></script>
+  <script src="js/scene-renderer.js"></script>
+  <script src="js/geo.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>
